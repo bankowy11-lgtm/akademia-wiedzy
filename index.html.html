@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Akademia Wiedzy - Testy dla Klasy 4</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}:root{--primary:#FF6B6B;--secondary:#4ECDC4;--accent:#FFE66D;--purple:#9B59B6;--green:#2ECC71;--blue:#3498DB;--orange:#F39C12;--text-dark:#2C3E50;--text-light:#7F8C8D;--shadow:0 10px 30px rgba(0,0,0,0.1)}body{font-family:'Nunito',sans-serif;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);min-height:100vh;padding:20px;color:var(--text-dark)}.container{max-width:1200px;margin:0 auto}.header{text-align:center;margin-bottom:40px;animation:fadeInDown .8s ease}.header h1{font-family:'Fredoka',sans-serif;font-size:3.5rem;color:white;text-shadow:3px 3px 6px rgba(0,0,0,.3);margin-bottom:10px;letter-spacing:1px}.header p{color:rgba(255,255,255,.95);font-size:1.3rem;font-weight:600}.score-board{background:white;border-radius:25px;padding:25px;margin-bottom:30px;box-shadow:var(--shadow);display:flex;justify-content:space-around;align-items:center;animation:fadeInUp .8s ease .2s backwards}.score-item{text-align:center}.score-item .label{font-size:.9rem;color:var(--text-light);text-transform:uppercase;letter-spacing:1px;margin-bottom:5px}.score-item .value{font-size:2rem;font-weight:700;font-family:'Fredoka',sans-serif}.score-item .value.points{color:var(--orange)}.score-item .value.level{color:var(--purple)}.score-item .value.streak{color:var(--green)}.main-content{background:white;border-radius:30px;padding:40px;box-shadow:var(--shadow);min-height:500px;animation:fadeInUp .8s ease .4s backwards}.subject-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:25px;margin-top:30px}.subject-card{background:linear-gradient(135deg,var(--card-color-1),var(--card-color-2));border-radius:20px;padding:30px;cursor:pointer;transition:all .3s ease;box-shadow:0 5px 15px rgba(0,0,0,.1);position:relative;overflow:hidden}.subject-card::before{content:'';position:absolute;top:-50%;right:-50%;width:200%;height:200%;background:radial-gradient(circle,rgba(255,255,255,.2) 0%,transparent 70%);transition:all .5s ease;opacity:0}.subject-card:hover::before{opacity:1;top:-60%;right:-60%}.subject-card:hover{transform:translateY(-10px) scale(1.02);box-shadow:0 15px 35px rgba(0,0,0,.2)}.subject-card.polish{--card-color-1:#FF6B6B;--card-color-2:#FF8E8E}.subject-card.math{--card-color-1:#4ECDC4;--card-color-2:#6EE7DD}.subject-card.science{--card-color-1:#9B59B6;--card-color-2:#B579D2}.subject-card.history{--card-color-1:#F39C12;--card-color-2:#F5B041}.subject-card.english{--card-color-1:#3498DB;--card-color-2:#5DADE2}.subject-card.art{--card-color-1:#E74C3C;--card-color-2:#EC7063}.subject-icon{font-size:3rem;margin-bottom:15px;filter:drop-shadow(2px 2px 4px rgba(0,0,0,.2))}.subject-card h3{color:white;font-family:'Fredoka',sans-serif;font-size:1.6rem;margin-bottom:10px;text-shadow:2px 2px 4px rgba(0,0,0,.2)}.subject-card p{color:rgba(255,255,255,.95);font-size:.95rem;line-height:1.5}.chapter-list{display:grid;gap:15px;margin-top:20px}.chapter-btn{background:white;border:3px solid var(--btn-color);color:var(--btn-color);padding:18px 25px;border-radius:15px;cursor:pointer;font-size:1.1rem;font-weight:600;font-family:'Nunito',sans-serif;transition:all .3s ease;text-align:left;display:flex;justify-content:space-between;align-items:center}.chapter-btn:hover{background:var(--btn-color);color:white;transform:translateX(10px);box-shadow:0 5px 15px rgba(0,0,0,.2)}.quiz-container{max-width:800px;margin:0 auto}.progress-bar{background:#ECF0F1;border-radius:50px;height:25px;margin-bottom:30px;overflow:hidden;box-shadow:inset 0 2px 5px rgba(0,0,0,.1)}.progress-fill{background:linear-gradient(90deg,var(--secondary),var(--primary));height:100%;border-radius:50px;transition:width .5s ease;display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:.85rem}.question-card{background:linear-gradient(135deg,#f8f9fa 0%,#ffffff 100%);border-radius:20px;padding:35px;margin-bottom:25px;border:3px solid #E8E8E8;animation:questionSlide .5s ease}.question-number{display:inline-block;background:linear-gradient(135deg,var(--primary),var(--secondary));color:white;padding:8px 18px;border-radius:50px;font-weight:700;font-family:'Fredoka',sans-serif;margin-bottom:15px;font-size:.95rem}.question-text{font-size:1.4rem;font-weight:600;color:var(--text-dark);margin-bottom:25px;line-height:1.6}.answers-grid{display:grid;gap:15px}.answer-btn{background:white;border:3px solid #E8E8E8;padding:20px;border-radius:15px;cursor:pointer;font-size:1.1rem;font-family:'Nunito',sans-serif;font-weight:600;color:var(--text-dark);transition:all .3s ease;text-align:left;position:relative;overflow:hidden}.answer-btn::before{content:'';position:absolute;left:0;top:0;height:100%;width:5px;background:var(--secondary);transform:scaleY(0);transition:transform .3s ease}.answer-btn:hover{border-color:var(--secondary);background:rgba(78,205,196,.05);transform:translateX(5px)}.answer-btn:hover::before{transform:scaleY(1)}.answer-btn.selected{border-color:var(--secondary);background:rgba(78,205,196,.1)}.answer-btn.correct{border-color:var(--green);background:rgba(46,204,113,.1);animation:correctPulse .5s ease}.answer-btn.incorrect{border-color:var(--primary);background:rgba(255,107,107,.1);animation:shake .5s ease}.nav-buttons{display:flex;gap:15px;justify-content:center;margin-top:30px}.btn{padding:15px 40px;border-radius:50px;font-size:1.1rem;font-weight:700;font-family:'Fredoka',sans-serif;cursor:pointer;border:none;transition:all .3s ease;box-shadow:0 5px 15px rgba(0,0,0,.1)}.btn-primary{background:linear-gradient(135deg,var(--secondary),var(--blue));color:white}.btn-primary:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(78,205,196,.4)}.btn-secondary{background:white;color:var(--text-dark);border:3px solid var(--text-light)}.btn-secondary:hover{background:var(--text-light);color:white}.results-container{text-align:center;padding:40px;animation:fadeInUp .8s ease}.results-emoji{font-size:6rem;margin-bottom:20px;animation:bounce 1s ease infinite}.results-title{font-family:'Fredoka',sans-serif;font-size:2.5rem;margin-bottom:15px;background:linear-gradient(135deg,var(--primary),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}.results-score{font-size:4rem;font-weight:700;font-family:'Fredoka',sans-serif;color:var(--secondary);margin:20px 0}.results-message{font-size:1.3rem;color:var(--text-dark);margin-bottom:30px;line-height:1.6}.achievements{display:flex;justify-content:center;gap:20px;margin:30px 0;flex-wrap:wrap}.achievement{background:linear-gradient(135deg,#FFE66D,#FFC93C);padding:15px 25px;border-radius:15px;font-weight:600;box-shadow:0 5px 15px rgba(0,0,0,.1);animation:achievementPop .6s ease}.back-btn{position:fixed;top:20px;left:20px;background:white;border:none;width:50px;height:50px;border-radius:50%;cursor:pointer;box-shadow:0 5px 15px rgba(0,0,0,.2);font-size:1.5rem;transition:all .3s ease;z-index:1000}.back-btn:hover{transform:scale(1.1) rotate(-10deg);background:var(--secondary);color:white}@keyframes fadeInDown{from{opacity:0;transform:translateY(-30px)}to{opacity:1;transform:translateY(0)}}@keyframes fadeInUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}@keyframes questionSlide{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:translateX(0)}}@keyframes correctPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-20px)}}@keyframes achievementPop{0%{opacity:0;transform:scale(.5) rotate(-10deg)}50%{transform:scale(1.1) rotate(5deg)}100%{opacity:1;transform:scale(1) rotate(0deg)}}.hidden{display:none!important}@media (max-width:768px){.header h1{font-size:2.5rem}.subject-grid{grid-template-columns:1fr}.main-content{padding:25px}.score-board{flex-direction:column;gap:15px}}
+</style>
+</head>
+<body>
+<button class="back-btn hidden" onclick="goBack()">←</button>
+<div class="container">
+<div class="header">
+<h1>🎓 Akademia Wiedzy</h1>
+<p>Testy dla Klasy 4 - Nowa Era</p>
+</div>
+<div class="score-board">
+<div class="score-item"><div class="label">Punkty</div><div class="value points" id="totalPoints">0</div></div>
+<div class="score-item"><div class="label">Poziom</div><div class="value level" id="userLevel">1</div></div>
+<div class="score-item"><div class="label">Seria</div><div class="value streak" id="streak">0</div></div>
+</div>
+<div class="main-content" id="mainContent">
+<div id="subjectSelection">
+<h2 style="text-align:center;font-family:'Fredoka',sans-serif;font-size:2rem;margin-bottom:10px;color:var(--text-dark)">Wybierz przedmiot</h2>
+<p style="text-align:center;color:var(--text-light);margin-bottom:30px">Kliknij na przedmiot, aby zobaczyć dostępne działy</p>
+<div class="subject-grid" id="subjectGrid"></div>
+</div>
+<div id="chapterSelection" class="hidden">
+<h2 style="font-family:'Fredoka',sans-serif;font-size:2rem;margin-bottom:20px;color:var(--text-dark)" id="chapterTitle"></h2>
+<div class="chapter-list" id="chapterList"></div>
+</div>
+<div id="quizScreen" class="hidden">
+<div class="progress-bar"><div class="progress-fill" id="progressBar" style="width:0%"><span id="progressText">0/10</span></div></div>
+<div class="quiz-container" id="quizContainer"></div>
+<div class="nav-buttons">
+<button class="btn btn-secondary hidden" id="prevBtn" onclick="previousQuestion()">← Poprzednie</button>
+<button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()">Następne →</button>
+</div>
+</div>
+<div id="resultsScreen" class="hidden"></div>
+</div>
+</div>
+
+<script>
+const subjects = {
+    polish: {
+        name: 'Język Polski', icon: '📚', color: '#FF6B6B',
+        chapters: [
+            {id:1, name:'Czytanie ze zrozumieniem', description:'Rozumienie tekstów literackich i użytkowych'},
+            {id:2, name:'Ortografia', description:'Zasady pisowni i interpunkcji'},
+            {id:3, name:'Gramatyka', description:'Części mowy i budowa zdań'},
+            {id:4, name:'Lektury', description:'Znajomość lektur obowiązkowych'}
+        ]
+    },
+    math: {
+        name: 'Matematyka', icon: '🔢', color: '#4ECDC4',
+        chapters: [
+            {id:1, name:'Liczby i działania', description:'Dodawanie, odejmowanie, mnożenie, dzielenie'},
+            {id:2, name:'Ułamki', description:'Ułamki zwykłe i dziesiętne'},
+            {id:3, name:'Geometria', description:'Figury płaskie i bryły'},
+            {id:4, name:'Zadania tekstowe', description:'Rozwiązywanie problemów matematycznych'}
+        ]
+    },
+    science: {
+        name: 'Przyroda', icon: '🌍', color: '#9B59B6',
+        chapters: [
+            {id:1, name:'Świat roślin', description:'Budowa i życie roślin'},
+            {id:2, name:'Świat zwierząt', description:'Różnorodność i przystosowania zwierząt'},
+            {id:3, name:'Człowiek', description:'Budowa i funkcjonowanie organizmu'},
+            {id:4, name:'Ekologia', description:'Ochrona środowiska i przyrody'}
+        ]
+    },
+    history: {
+        name: 'Historia', icon: '🏛️', color: '#F39C12',
+        chapters: [
+            {id:1, name:'Prehistoria', description:'Życie pierwszych ludzi'},
+            {id:2, name:'Starożytność', description:'Egipt, Grecja, Rzym'},
+            {id:3, name:'Średniowiecze', description:'Rycerze, zamki, królowie'},
+            {id:4, name:'Polska dawniej', description:'Historia naszego kraju'}
+        ]
+    },
+    english: {
+        name: 'Język Angielski', icon: '🇬🇧', color: '#3498DB',
+        chapters: [
+            {id:1, name:'Słownictwo', description:'Podstawowe słowa i zwroty'},
+            {id:2, name:'Gramatyka', description:'Czasy i konstrukcje gramatyczne'},
+            {id:3, name:'Czytanie', description:'Rozumienie tekstów po angielsku'},
+            {id:4, name:'Konwersacje', description:'Typowe sytuacje i dialogi'}
+        ]
+    },
+    art: {
+        name: 'Plastyka', icon: '🎨', color: '#E74C3C',
+        chapters: [
+            {id:1, name:'Kolory i kształty', description:'Podstawy kompozycji i barw'},
+            {id:2, name:'Techniki plastyczne', description:'Różne sposoby tworzenia'},
+            {id:3, name:'Sztuka w historii', description:'Wielcy artyści i ich dzieła'},
+            {id:4, name:'Twórczość', description:'Wyrażanie siebie przez sztukę'}
+        ]
+    }
+};
+
+const questions = {
+    polish: {
+        1: [
+            {question:'Która z wymienionych informacji jest faktem, a nie opinią?',answers:['Warszawa jest stolicą Polski','Lato jest najlepszą porą roku','Pizza jest pyszna','Ten film jest nudny'],correct:0},
+            {question:'Co to jest bajka?',answers:['Opowiadanie o prawdziwych wydarzeniach','Opowieść dla dzieci z nauką moralną','Artykuł w gazecie','Instrukcja obsługi'],correct:1},
+            {question:'Jak nazywa się osoba, która opowiada historię w książce?',answers:['Autor','Narrator','Bohater','Czytelnik'],correct:1},
+            {question:'Co oznacza przysłowie "Nie szata zdobi człowieka"?',answers:['Trzeba dobrze się ubierać','Liczy się to, jacy jesteśmy w środku','Ubrania są nieważne','Szaty są brzydkie'],correct:1},
+            {question:'Który z tytułów jest tytułem wiersza Jana Brzechwy?',answers:['Lokomotywa','Bajki robotów','Syzyfowe prace','Chatka Puchatka'],correct:2},
+            {question:'Co to jest rym?',answers:['Długie zdanie','Podobnie brzmiące końcówki wersów','Tytuł wiersza','Pierwsza litera zdania'],correct:1},
+            {question:'Jak nazywamy początek opowiadania?',answers:['Zakończenie','Rozwinięcie','Wstęp','Punkt kulminacyjny'],correct:2},
+            {question:'Co to jest baśń?',answers:['Prawdziwa historia','Opowieść z elementami fantastycznymi i magią','Artykuł naukowy','Przepis kulinarny'],correct:1},
+            {question:'Kto napisał "Plastusia"?',answers:['Jan Brzechwa','Julian Tuwim','Maria Konopnicka','Adam Mickiewicz'],correct:2},
+            {question:'Co to jest punkt kulminacyjny?',answers:['Koniec opowiadania','Najważniejszy, najbardziej emocjonujący moment','Początek historii','Opis bohatera'],correct:1}
+        ],
+        2: [
+            {question:'Które słowo jest napisane poprawnie?',answers:['Żyrafa','Rzeka','Chodzić','Wszyscy'],correct:1},
+            {question:'Kiedy piszemy "rz"?',answers:['Zawsze po spółgłoskach','Gdy wymienia się na "r" w pokrewnym słowie','Gdy słyszymy "ż"','Nigdy'],correct:1},
+            {question:'Które zdanie jest napisane poprawnie?',answers:['Idę do szkołi','Idę do szkoły','Idę do szkoli','Ide do szkoły'],correct:1},
+            {question:'Jak poprawnie: "w..elki" czy "w..ielki"?',answers:['wielki (ie)','wyelki (ye)','wjelki (je)','wełki (e)'],correct:0},
+            {question:'Które słowo piszemy przez "ó"?',answers:['Domek','Córka','Kotek','Okno'],correct:1},
+            {question:'Jak piszemy nazwy miesięcy?',answers:['Wielką literą','Małą literą','To zależy','Wielkimi literami'],correct:1},
+            {question:'Które słowo ma błąd ortograficzny?',answers:['Morze','Może','Murze','Może'],correct:2},
+            {question:'Jak zapisujemy nazwy ulic?',answers:['Małymi literami','Wielkimi literami','Wielką literą na początku każdego wyrazu','Małą literą słowa "ulica"'],correct:2},
+            {question:'Które słowo jest napisane poprawnie?',answers:['Chłopiec','Hłopiec','Chlopiec','Hlopiec'],correct:0},
+            {question:'Jak piszemy "nie" z czasownikiem?',answers:['Zawsze razem','Zawsze osobno','Razem lub osobno, zależy od kontekstu','Nigdy nie piszemy "nie"'],correct:1}
+        ],
+        3: [
+            {question:'Ile części mowy występuje w języku polskim?',answers:['5','8','10','12'],correct:2},
+            {question:'Co to jest rzeczownik?',answers:['Słowo określające cechę','Słowo nazywające osoby, zwierzęta, rośliny, rzeczy','Słowo określające czynność','Słowo zastępujące nazwę'],correct:1},
+            {question:'Które słowo jest czasownikiem?',answers:['Szybki','Biegać','Stół','Pięknie'],correct:1},
+            {question:'Co to jest przymiotnik?',answers:['Słowo określające czynność','Słowo określające cechę rzeczownika','Słowo nazywające rzeczy','Słowo łączące zdania'],correct:1},
+            {question:'Ile przypadków ma język polski?',answers:['4','5','6','7'],correct:3},
+            {question:'Jak nazywa się 1. przypadek?',answers:['Dopełniacz','Mianownik','Celownik','Biernik'],correct:1},
+            {question:'Co to jest zdanie?',answers:['Pojedyncze słowo','Wypowiedź zawierająca przynajmniej podmiot i orzeczenie','Grupa wyrazów','Pytanie'],correct:1},
+            {question:'Które słowo jest przysłówkiem?',answers:['Szybko','Szybki','Szybkość','Przyśpieszyć'],correct:0},
+            {question:'Co to jest orzeczenie?',answers:['Część zdania mówiąca, kto wykonuje czynność','Część zdania mówiąca, co podmiot robi','Część zdania określająca miejsce','Część zdania określająca czas'],correct:1},
+            {question:'Które zdanie jest pytające?',answers:['Pada deszcz.','Jak się masz?','Chodź tutaj!','Jaki piękny dzień.'],correct:1}
+        ],
+        4: [
+            {question:'Kto napisał "O dwóch takich, co ukradli księżyc"?',answers:['Jan Brzechwa','Kornel Makuszyński','Julian Tuwim','Maria Konopnicka'],correct:1},
+            {question:'Jak miał na imię główny bohater "Plastusia"?',answers:['Plastuś','Piotruś','Janek','Tomek'],correct:0},
+            {question:'Który autor napisał wiersz "Lokomotywa"?',answers:['Jan Brzechwa','Julian Tuwim','Adam Mickiewicz','Maria Konopnicka'],correct:1},
+            {question:'Kim był Pinokio?',answers:['Prawdziwym chłopcem','Drewnianą marionetką','Zwierzątkiem','Robotem'],correct:1},
+            {question:'Gdzie mieszkał Kubuś Puchatek?',answers:['W jamie','W zamku','W lesie w drzewie','W mieście'],correct:2},
+            {question:'Co robiły elfy w "O dwóch takich, co ukradli księżyc"?',answers:['Tańczyły','Spały','Kradły księżyc','Śpiewały'],correct:2},
+            {question:'Jaki zwierzak był przyjacielem Kubusia Puchatka?',answers:['Tygrysek','Królik','Prosiaczek','Wszystkie odpowiedzi są prawidłowe'],correct:3},
+            {question:'Kto napisał bajki o Panu Tralalińskim?',answers:['Julian Tuwim','Jan Brzechwa','Kornel Makuszyński','Maria Konopnicka'],correct:1},
+            {question:'Co było charakterystyczne dla Plastusia?',answers:['Był bardzo mądry','Był bardzo niegrzeczny','Był bardzo odważny','Był bardzo leniwy'],correct:1},
+            {question:'W jakiej bajce pojawia się Gepetto?',answers:['Pinokio','Kopciuszek','Czerwony Kapturek','Jaś i Małgosia'],correct:0}
+        ]
+    },
+    math: {
+        1: [
+            {question:'348 + 265 = ?',answers:['613','603','513','623'],correct:0},
+            {question:'752 - 386 = ?',answers:['366','376','466','356'],correct:0},
+            {question:'27 × 8 = ?',answers:['206','216','226','236'],correct:1},
+            {question:'144 : 12 = ?',answers:['11','12','13','14'],correct:1},
+            {question:'Która liczba jest parzysta?',answers:['135','247','358','491'],correct:2},
+            {question:'Jaka jest kolejność wykonywania działań?',answers:['Od lewej do prawej','Najpierw mnożenie i dzielenie, potem dodawanie i odejmowanie','Najpierw dodawanie i odejmowanie','Zawsze od prawej do lewej'],correct:1},
+            {question:'5 × (6 + 4) = ?',answers:['50','40','60','30'],correct:0},
+            {question:'Ile to jest 1 tysiąc?',answers:['10 setek','100 dziesiątek','1000 jedności','Wszystkie odpowiedzi są prawidłowe'],correct:3},
+            {question:'1000 - 356 = ?',answers:['644','654','664','674'],correct:0},
+            {question:'Która liczba jest większa: 4567 czy 4576?',answers:['4567','4576','Są równe','Nie można określić'],correct:1}
+        ],
+        2: [
+            {question:'Jak zapisujemy w ułamku jedną czwartą?',answers:['1/2','1/3','1/4','1/5'],correct:2},
+            {question:'Która część jest większa: 1/2 czy 1/4?',answers:['1/2','1/4','Są równe','Nie można porównać'],correct:0},
+            {question:'Ile to jest pół plus pół?',answers:['1/4','1/2','1','2'],correct:2},
+            {question:'Jak nazywamy górną liczbę w ułamku?',answers:['Mianownik','Licznik','Suma','Różnica'],correct:1},
+            {question:'Ile to jest 0,5?',answers:['Pół','Jedna czwarta','Jedna trzecia','Dwie trzecie'],correct:0},
+            {question:'Które ułamki są równe: 2/4 i...?',answers:['1/2','1/4','3/4','2/3'],correct:0},
+            {question:'Ile to jest 1/4 z 20?',answers:['4','5','6','10'],correct:1},
+            {question:'Jak nazywamy dolną liczbę w ułamku?',answers:['Licznik','Mianownik','Dzielnik','Dzielna'],correct:1},
+            {question:'Ile to jest 0,25?',answers:['Pół','Jedna czwarta','Jedna trzecia','Trzy czwarte'],correct:1},
+            {question:'1/2 + 1/4 = ?',answers:['2/6','2/4','3/4','1/6'],correct:2}
+        ],
+        3: [
+            {question:'Ile boków ma trójkąt?',answers:['2','3','4','5'],correct:1},
+            {question:'Jak nazywamy figurę o czterech równych bokach i czterech kątach prostych?',answers:['Prostokąt','Romb','Kwadrat','Trapez'],correct:2},
+            {question:'Ile wynosi suma kątów w trójkącie?',answers:['90°','180°','270°','360°'],correct:1},
+            {question:'Co to jest promień koła?',answers:['Odcinek od środka do brzegu','Odcinek przez środek koła','Granica koła','Połowa średnicy'],correct:0},
+            {question:'Ile kątów prostych ma prostokąt?',answers:['2','3','4','5'],correct:2},
+            {question:'Jak nazywamy bryłę w kształcie pudełka?',answers:['Sześcian','Prostopadłościan','Walec','Kula'],correct:1},
+            {question:'Ile ścian ma sześcian?',answers:['4','5','6','8'],correct:2},
+            {question:'Co to jest przekątna?',answers:['Bok figury','Odcinek łączący przeciwległe wierzchołki','Wysokość','Obwód'],correct:1},
+            {question:'Jak obliczamy obwód kwadratu o boku 5 cm?',answers:['5 cm','10 cm','15 cm','20 cm'],correct:3},
+            {question:'Która figura ma nieskończenie wiele boków?',answers:['Kwadrat','Koło','Trójkąt','Prostokąt'],correct:1}
+        ],
+        4: [
+            {question:'Ania ma 24 kredki, Kasia ma 3 razy mniej. Ile kredek ma Kasia?',answers:['6','8','12','21'],correct:1},
+            {question:'W sklepie jest 45 jabłek. Sprzedano 18. Ile jabłek zostało?',answers:['27','28','26','25'],correct:0},
+            {question:'Autobus jechał 3 godziny z prędkością 60 km/h. Jaką przebył drogę?',answers:['120 km','150 km','180 km','200 km'],correct:2},
+            {question:'Karol kupił 5 zeszytów po 3 zł każdy. Ile zapłacił?',answers:['8 zł','12 zł','15 zł','18 zł'],correct:2},
+            {question:'W klasie jest 28 uczniów. 12 to chłopcy. Ile jest dziewczynek?',answers:['14','15','16','17'],correct:2},
+            {question:'Mama kupiła 2 kg jabłek po 4 zł/kg i 3 kg gruszek po 6 zł/kg. Ile zapłaciła?',answers:['20 zł','24 zł','26 zł','30 zł'],correct:2},
+            {question:'Prostokąt ma długość 8 cm i szerokość 5 cm. Ile wynosi jego obwód?',answers:['13 cm','26 cm','40 cm','16 cm'],correct:1},
+            {question:'Pociąg odjechał o 14:30, a przybył o 17:15. Ile trwała podróż?',answers:['2 godz. 15 min','2 godz. 45 min','3 godz. 15 min','3 godz. 45 min'],correct:1},
+            {question:'W ogrodzie rosną czerwone i żółte tulipany. Czerwonych jest 24, co stanowi 2/3 wszystkich. Ile jest wszystkich tulipanów?',answers:['32','36','40','48'],correct:1},
+            {question:'Książka kosztowała 40 zł. W promocji cena spadła o 25%. Ile teraz kosztuje?',answers:['20 zł','25 zł','30 zł','35 zł'],correct:2}
+        ]
+    },
+    science: {
+        1: [
+            {question:'Które części rośliny znajdują się pod ziemią?',answers:['Liście','Korzenie','Kwiaty','Owoce'],correct:1},
+            {question:'Co rośliny produkują podczas fotosyntezy?',answers:['Wodę','Tlen','Dwutlenek węgla','Azot'],correct:1},
+            {question:'Która część rośliny pobiera wodę i sole mineralne?',answers:['Liście','Łodyga','Korzenie','Kwiaty'],correct:2},
+            {question:'Co potrzebują rośliny do życia?',answers:['Światło, woda, powietrze, składniki mineralne','Tylko woda','Tylko światło','Tylko powietrze'],correct:0},
+            {question:'Jak nazywa się proces produkcji pokarmu przez rośliny?',answers:['Fotosynteza','Oddychanie','Parowanie','Rozmnażanie'],correct:0},
+            {question:'Która część rośliny służy do rozmnażania?',answers:['Korzeń','Łodyga','Liść','Kwiat'],correct:3},
+            {question:'Co powstaje z kwiatu po zapyleniu?',answers:['Nowy korzeń','Nowy liść','Owoc z nasionami','Nowa łodyga'],correct:2},
+            {question:'Które drzewo nie zrzuca liści na zimę?',answers:['Dąb','Świerk','Brzoza','Klon'],correct:1},
+            {question:'Po czym poznajemy wiek drzewa?',answers:['Po wysokości','Po grubości','Po słojach rocznych','Po liściach'],correct:2},
+            {question:'Co to są rośliny jednoroczne?',answers:['Żyją jeden rok','Żyją dwa lata','Żyją wiele lat','Kwitną raz w roku'],correct:0}
+        ],
+        2: [
+            {question:'Które zwierzę to ssak?',answers:['Wróbel','Jaszczurka','Lis','Żaba'],correct:2},
+            {question:'Czym oddychają ryby?',answers:['Płucami','Skrzelami','Skórą','Tchawkami'],correct:1},
+            {question:'Które zwierzę jest roślinożerne?',answers:['Wilk','Lis','Królik','Sokół'],correct:2},
+            {question:'Co to są zwierzęta zmiennocieplne?',answers:['Te, które zmieniają kolor','Te, których temperatura zależy od otoczenia','Te, które migrują','Te, które śpią zimą'],correct:1},
+            {question:'Jak nazywa się zimowy sen niektórych zwierząt?',answers:['Hibernacja','Migracja','Adaptacja','Mutacja'],correct:0},
+            {question:'Które zwierzę składa jaja?',answers:['Mysz','Wąż','Nietoperz','Jeż'],correct:1},
+            {question:'Co to są owady?',answers:['Zwierzęta o 4 nogach','Zwierzęta o 6 nogach i trzech częściach ciała','Zwierzęta o 8 nogach','Wszystkie małe zwierzęta'],correct:1},
+            {question:'Które zwierzę żyje w stadzie?',answers:['Tygrys','Niedźwiedź','Słoń','Orzeł'],correct:2},
+            {question:'Czym pokryte jest ciało ryb?',answers:['Sierścią','Piórami','Łuskami','Skórą'],correct:2},
+            {question:'Które zwierzę jest drapieżnikiem?',answers:['Krowa','Koń','Orzeł','Owca'],correct:2}
+        ],
+        3: [
+            {question:'Ile kości ma człowiek dorosły?',answers:['Około 100','Około 150','Około 206','Około 300'],correct:2},
+            {question:'Który organ pompuje krew w organizmie?',answers:['Płuca','Serce','Wątroba','Nerki'],correct:1},
+            {question:'Czym oddychamy?',answers:['Sercem','Żołądkiem','Płucami','Wątrobą'],correct:2},
+            {question:'Który narząd pomaga trawić pokarm?',answers:['Serce','Żołądek','Płuca','Mózg'],correct:1},
+            {question:'Ile zmysłów ma człowiek?',answers:['3','4','5','6'],correct:2},
+            {question:'Który narząd kontroluje całe ciało?',answers:['Serce','Mózg','Płuca','Żołądek'],correct:1},
+            {question:'Co chroni nasz mózg?',answers:['Kręgosłup','Żebra','Czaszka','Skóra'],correct:2},
+            {question:'Która część układu pokarmowego przyswaja składniki odżywcze?',answers:['Przełyk','Żołądek','Jelita','Usta'],correct:2},
+            {question:'Co to są mięśnie?',answers:['Narządy umożliwiające ruch','Kości','Narządy zmysłów','Nerwy'],correct:0},
+            {question:'Która witamina jest ważna dla wzroku?',answers:['Witamina A','Witamina C','Witamina D','Witamina E'],correct:0}
+        ],
+        4: [
+            {question:'Co to jest recykling?',answers:['Spalanie śmieci','Ponowne wykorzystanie surowców','Zakopywanie odpadów','Wyrzucanie śmieci'],correct:1},
+            {question:'Do którego pojemnika wrzucamy plastik?',answers:['Zielony','Żółty','Niebieski','Brązowy'],correct:1},
+            {question:'Co to jest łańcuch pokarmowy?',answers:['Sposób jedzenia','Powiązanie: kto kogo zjada','Rodzaj pokarmu','Menu w stołówce'],correct:1},
+            {question:'Co powoduje zanieczyszczenie powietrza?',answers:['Drzewa','Spaliny samochodów','Deszcz','Wiatr'],correct:1},
+            {question:'Dlaczego ważne jest oszczędzanie wody?',answers:['Jest droga','Jest trudno dostępna','Wody pitnej jest coraz mniej','Wszystkie odpowiedzi są prawidłowe'],correct:3},
+            {question:'Co to jest Park Narodowy?',answers:['Miejsce do zabawy','Teren chroniony ze względu na przyrodę','Ogród zoologiczny','Las miejski'],correct:1},
+            {question:'Które zwierzę jest chronione w Polsce?',answers:['Mysz','Żubr','Gołąb','Szczur'],correct:1},
+            {question:'Co to jest energia odnawialna?',answers:['Energia, która się nie kończy','Energia ze słońca, wiatru, wody','Energia elektryczna','Energia z baterii'],correct:1},
+            {question:'Dlaczego nie powinniśmy śmiecić w lesie?',answers:['To brzydko wygląda','Szkodzi zwierzętom i roślinom','Jest za to mandat','Wszystkie odpowiedzi są prawidłowe'],correct:3},
+            {question:'Co możemy zrobić dla środowiska?',answers:['Segregować śmieci','Oszczędzać wodę i energię','Sadzić drzewa','Wszystkie odpowiedzi są prawidłowe'],correct:3}
+        ]
+    },
+    history: {
+        1: [
+            {question:'Jak nazywamy okres przed wynalezieniem pisma?',answers:['Historia','Prehistoria','Starożytność','Średniowiecze'],correct:1},
+            {question:'Z czego pierwsi ludzie robili narzędzia?',answers:['Z metalu','Z kamienia','Z plastiku','Z drewna'],correct:1},
+            {question:'Gdzie mieszkali pierwsi ludzie?',answers:['W domach','W jaskiniach','W namiotach','W pałacach'],correct:1},
+            {question:'Czym zajmowali się pierwsi ludzie?',answers:['Rolnictwem','Handlem','Zbieractwem i łowiectwem','Rzemiosłem'],correct:2},
+            {question:'Kiedy człowiek opanował ogień?',answers:['100 lat temu','Kilkaset lat temu','Kilka tysięcy lat temu','Setki tysięcy lat temu'],correct:3},
+            {question:'Co to jest epoka kamienia?',answers:['Okres, gdy budowano z kamienia','Okres, gdy używano narzędzi kamiennych','Okres, gdy czczono kamienie','Okres, gdy jedano kamienie'],correct:1},
+            {question:'Jak nazywamy malowidła w jaskiniach?',answers:['Graffiti','Malowidła naskalne','Plakaty','Obrazy'],correct:1},
+            {question:'Kiedy ludzie zaczęli uprawiać rośliny?',answers:['W epoce kamienia','W starożytności','W średniowieczu','W czasach nowożytnych'],correct:0},
+            {question:'Co to jest epoka brązu?',answers:['Okres, gdy wyrabiano narzędzia z brązu','Okres, gdy malowano brązem','Okres, gdy wszyscy mieli brązową skórę','Okres, gdy jedli brąz'],correct:0},
+            {question:'Kiedy powstało pismo?',answers:['W prehistorii','Na początku historii','W średniowieczu','W czasach nowożytnych'],correct:1}
+        ],
+        2: [
+            {question:'Gdzie rozwijała się cywilizacja starożytnego Egiptu?',answers:['Nad Wisłą','Nad Nilem','Nad Dunajem','Nad Renem'],correct:1},
+            {question:'Jak nazywali się władcy starożytnego Egiptu?',answers:['Królowie','Cesarze','Faraonowie','Książęta'],correct:2},
+            {question:'Co to są piramidy?',answers:['Pałace faraonów','Grobowce faraonów','Świątynie','Sklepy'],correct:1},
+            {question:'W której starożytnej cywilizacji powstały Igrzyska Olimpijskie?',answers:['W Egipcie','W Grecji','W Rzymie','W Mezopotamii'],correct:1},
+            {question:'Co wymyślili starożytni Rzymianie?',answers:['Telefon','Samochód','Akwedukty (wodociągi)','Komputer'],correct:2},
+            {question:'Jak nazywano miejsce walk gladiatorów w Rzymie?',answers:['Koloseum','Akropol','Forum','Circus Maximus'],correct:0},
+            {question:'Kto założył Rzym według legendy?',answers:['Juliusz Cezar','Romulus i Remus','August','Neron'],correct:1},
+            {question:'Co to jest hieroglif?',answers:['Starożytne pismo obrazkowe','Starożytna broń','Starożytny budynek','Starożytne narzędzie'],correct:0},
+            {question:'Kto był sławnym filozofem w starożytnej Grecji?',answers:['Neron','Sokrates','Spartakus','Hannibal'],correct:1},
+            {question:'Jak nazywano starożytny grecki budynek z kolumnami?',answers:['Koloseum','Świątynia','Akweddukt','Forum'],correct:1}
+        ],
+        3: [
+            {question:'Jak nazywano wojowników w zbroi w średniowieczu?',answers:['Gladiatorzy','Rycerze','Żołnierze','Wojownicy'],correct:1},
+            {question:'Gdzie mieszkali rycerze?',answers:['W domach','W zamkach','W pałacach','W jaskiniach'],correct:1},
+            {question:'Co to jest turniej rycerski?',answers:['Bitwa','Zawody rycerzy','Przyjęcie','Wyprawa'],correct:1},
+            {question:'Jak nazywano władcę w średniowieczu?',answers:['Prezydent','Król','Burmistrz','Senator'],correct:1},
+            {question:'Kto uczył się czytać i pisać w średniowieczu?',answers:['Wszyscy','Tylko bogaci i duchowni','Tylko kobiety','Tylko dzieci'],correct:1},
+            {question:'Co to jest herb?',answers:['Rodzaj broni','Znak rodziny szlacheckiej','Ubiór','Zamek'],correct:1},
+            {question:'Kto mieszkał w klasztorach?',answers:['Rycerze','Królowie','Mnisi i zakonnice','Chłopi'],correct:2},
+            {question:'Co to jest katedra?',answers:['Zamek','Pałac','Duży kościół','Ratusz'],correct:2},
+            {question:'Czym zajmowali się większość ludzi w średniowieczu?',answers:['Handlem','Rolnictwem','Wojną','Nauką'],correct:1},
+            {question:'Co robili cechy rzemieślnicze?',answers:['Uprawiały ziemię','Walczyły','Wytwarzały różne przedmioty','Handlowały'],correct:2}
+        ],
+        4: [
+            {question:'Kto był pierwszym historycznym władcą Polski?',answers:['Bolesław Chrobry','Mieszko I','Kazimierz Wielki','Władysław Łokietek'],correct:1},
+            {question:'W którym roku Polska przyjęła chrzest?',answers:['966','1000','1410','1025'],correct:0},
+            {question:'Kto zjednoczył Polskę po rozbiciudzielnicowym?',answers:['Mieszko I','Bolesław Chrobry','Władysław Łokietek','Kazimierz Wielki'],correct:2},
+            {question:'Który król Polski zbudował najwięcej zamków?',answers:['Mieszko I','Bolesław Chrobry','Kazimierz Wielki','Władysław Łokietek'],correct:2},
+            {question:'W której bitwie Polacy pokonali Krzyżaków?',answers:['Pod Grunwaldem','Pod Wiedniem','Pod Cedynią','Pod Legnicą'],correct:0},
+            {question:'Kto był żoną Mieszka I?',answers:['Jadwiga','Dobrawa','Elżbieta','Anna'],correct:1},
+            {question:'Która królowa została świętą?',answers:['Jadwiga','Bona','Marysieńka','Anna Jagiellonka'],correct:0},
+            {question:'Co było stolicą pierwszych Piastów?',answers:['Kraków','Gniezno','Warszawa','Poznań'],correct:1},
+            {question:'Kto był rycerzem, który zgodnie z legendą ocalił Kraków od smoka?',answers:['Zawisza Czarny','Krak','Skarbek','Walgierz'],correct:1},
+            {question:'Jak nazywa się biało-czerwony symbol Polski?',answers:['Godło','Flaga','Orzeł','Wszystkie odpowiedzi są prawidłowe'],correct:3}
+        ]
+    },
+    english: {
+        1: [
+            {question:'Jak po angielsku powiemy "kot"?',answers:['Dog','Cat','Bird','Fish'],correct:1},
+            {question:'Co znaczy "Hello"?',answers:['Do widzenia','Cześć/Witaj','Dziękuję','Proszę'],correct:1},
+            {question:'Jak po angielsku jest "czerwony"?',answers:['Blue','Green','Red','Yellow'],correct:2},
+            {question:'Co znaczy "Thank you"?',answers:['Proszę','Przepraszam','Dziękuję','Do widzenia'],correct:2},
+            {question:'Jak po angielsku jest "szkoła"?',answers:['School','Book','Teacher','Student'],correct:0},
+            {question:'Co znaczy "Apple"?',answers:['Gruszka','Jabłko','Banan','Pomarańcza'],correct:1},
+            {question:'Jak po angielsku powiemy "mama"?',answers:['Father','Mother','Sister','Brother'],correct:1},
+            {question:'Co znaczy "Good morning"?',answers:['Dobranoc','Dzień dobry','Dobry wieczór','Do widzenia'],correct:1},
+            {question:'Jak po angielsku jest liczba "pięć"?',answers:['Four','Five','Six','Seven'],correct:1},
+            {question:'Co znaczy "Book"?',answers:['Zeszyt','Książka','Ołówek','Długopis'],correct:1}
+        ],
+        2: [
+            {question:'Która forma jest poprawna: "I ... a student"?',answers:['am','is','are','be'],correct:0},
+            {question:'Jak tworzymy liczbę mnogą słowa "cat"?',answers:['cat','cats','caties','cates'],correct:1},
+            {question:'Która forma jest poprawna: "She ... happy"?',answers:['am','is','are','be'],correct:1},
+            {question:'Jak tworzymy pytanie: "... you like pizza?"',answers:['Does','Do','Is','Are'],correct:1},
+            {question:'Która forma jest poprawna: "They ... playing"?',answers:['am','is','are','be'],correct:2},
+            {question:'Jak powiemy "Ja lubię lody" po angielsku?',answers:['I likes ice cream','I like ice cream','I liking ice cream','I to like ice cream'],correct:1},
+            {question:'Która forma jest poprawna: "He ... a teacher"?',answers:['am','is','are','be'],correct:1},
+            {question:'Jak tworzymy liczbę mnogą słowa "box"?',answers:['boxs','boxes','boxies','box'],correct:1},
+            {question:'Jak powiemy "Oni mają psa" po angielsku?',answers:['They has a dog','They have a dog','They having a dog','They to have a dog'],correct:1},
+            {question:'Która forma jest poprawna: "We ... students"?',answers:['am','is','are','be'],correct:2}
+        ],
+        3: [
+            {question:'Hi, my name is Tom. I am 10 years old. - How old is Tom?',answers:['9','10','11','12'],correct:1},
+            {question:'I have a cat. Its name is Fluffy. - What is the name of the cat?',answers:['Tom','Fluffy','Cat','Pet'],correct:1},
+            {question:'She likes apples and bananas. - What does she like?',answers:['Vegetables','Meat','Fruit','Sweets'],correct:2},
+            {question:'The dog is brown. - What color is the dog?',answers:['Black','Brown','White','Yellow'],correct:1},
+            {question:'We go to school every day. - How often do they go to school?',answers:['Sometimes','Every day','Never','Once a week'],correct:1},
+            {question:'My favorite color is blue. - What is the favorite color?',answers:['Red','Green','Blue','Yellow'],correct:2},
+            {question:'He plays football on Saturday. - When does he play football?',answers:['Monday','Friday','Saturday','Sunday'],correct:2},
+            {question:'There are 5 apples on the table. - How many apples are there?',answers:['4','5','6','7'],correct:1},
+            {question:'She has two sisters. - How many sisters does she have?',answers:['One','Two','Three','Four'],correct:1},
+            {question:'The book is on the shelf. - Where is the book?',answers:['On the table','On the shelf','On the floor','In the bag'],correct:1}
+        ],
+        4: [
+            {question:'Jak odpowiemy na "How are you?"?',answers:['My name is Tom','I am fine, thank you','I am 10','Yes, please'],correct:1},
+            {question:'Jak zapytamy o imię?',answers:['How are you?','What is your name?','Where are you from?','How old are you?'],correct:1},
+            {question:'Jak powiemy "Do widzenia"?',answers:['Hello','Goodbye','Thank you','Please'],correct:1},
+            {question:'Jak zapytamy o wiek?',answers:['What is your name?','How are you?','How old are you?','Where are you?'],correct:2},
+            {question:'Jak poprosimy o coś grzecznie?',answers:['Give me','I want','Can I have, please?','Now!'],correct:2},
+            {question:'Jak się przedstawimy?',answers:['You are Tom','My name is Tom','His name is Tom','They are Tom'],correct:1},
+            {question:'Jak zapytamy o drogę?',answers:['Where is the school?','What is this?','Who are you?','When is it?'],correct:0},
+            {question:'Jak odpowiemy na "Thank you"?',answers:['Hello','Goodbye','You\'re welcome','Yes'],correct:2},
+            {question:'Jak zapytamy o czas?',answers:['Where is it?','What time is it?','How are you?','Who is it?'],correct:1},
+            {question:'Jak powiemy "Przepraszam"?',answers:['Thank you','Please','Sorry','Hello'],correct:2}
+        ]
+    },
+    art: {
+        1: [
+            {question:'Które kolory to kolory podstawowe?',answers:['Zielony, pomarańczowy, fioletowy','Czerwony, żółty, niebieski','Czarny, biały, szary','Różowy, brązowy, złoty'],correct:1},
+            {question:'Co powstanie po zmieszaniu żółtego i niebieskiego?',answers:['Pomarańczowy','Zielony','Fioletowy','Brązowy'],correct:1},
+            {question:'Co to są kolory ciepłe?',answers:['Czerwony, żółty, pomarańczowy','Niebieski, zielony, fioletowy','Czarny i biały','Szary i brązowy'],correct:0},
+            {question:'Ile boków ma kwadrat?',answers:['3','4','5','6'],correct:1},
+            {question:'Jaki kształt ma koło?',answers:['Ma kąty','Jest okrągłe','Ma boki','Jest spiczaste'],correct:1},
+            {question:'Co to jest kontrast?',answers:['Te same kolory','Bardzo różne, przeciwstawne kolory','Jasne kolory','Ciemne kolory'],correct:1},
+            {question:'Co powstanie po zmieszaniu czerwonego i niebieskiego?',answers:['Zielony','Pomarańczowy','Fioletowy','Brązowy'],correct:2},
+            {question:'Co to są kolory zimne?',answers:['Czerwony, żółty','Niebieski, zielony, fioletowy','Pomarańczowy, różowy','Czarny, biały'],correct:1},
+            {question:'Jak nazywamy rysunek z jednym kolorem w różnych odcieniach?',answers:['Kolorowy','Monochromatyczny','Realistyczny','Abstrakcyjny'],correct:1},
+            {question:'Co to jest symetria?',answers:['Brak porządku','Równowaga, odbicie lustrzane','Chaos','Różnorodność'],correct:1}
+        ],
+        2: [
+            {question:'Czym malujemy farbami akwarelowymi?',answers:['Pędzlem z wodą','Palcami','Ołówkiem','Kredkami'],correct:0},
+            {question:'Co to jest kolaż?',answers:['Malowanie','Wycinanie i przyklejanie różnych materiałów','Rysowanie','Rzeźbienie'],correct:1},
+            {question:'Czym rysujemy węglem?',answers:['Czarnym ołówkiem specjalnym','Farbami','Kredkami','Pisakami'],correct:0},
+            {question:'Co to jest rysunek kredką?',answers:['Technika malarska','Technika rysunkowa z kredkami woskowymi lub świecowymi','Technika rzeźbiarska','Technika kolaż'],correct:1},
+            {question:'Co to jest origami?',answers:['Malowanie','Składanie papieru','Lepienie','Wycinanie'],correct:1},
+            {question:'Z czego lepimy w plastelinie?',answers:['Z papieru','Z masy plastycznej','Z gliny','Z kamienia'],correct:1},
+            {question:'Co to jest odcisk?',answers:['Malowanie','Przeniesienie wzoru przez przyciśnięcie','Rysowanie','Wycinanie'],correct:1},
+            {question:'Czym malujemy tempery?',answers:['Palcami','Pędzlem','Kredkami','Ołówkiem'],correct:1},
+            {question:'Co to jest technika pointylizmu?',answers:['Malowanie kropkami','Malowanie kreskami','Malowanie plamami','Malowanie liniami'],correct:0},
+            {question:'Czym jest monotypia?',answers:['Rodzaj rysunku','Technika graficzna - jednorazowy odbitka','Rodzaj rzeźby','Rodzaj fotografii'],correct:1}
+        ],
+        3: [
+            {question:'Kto namalował "Mona Lisę"?',answers:['Vincent van Gogh','Leonardo da Vinci','Pablo Picasso','Claude Monet'],correct:1},
+            {question:'Który artysta namalował "Słoneczniki"?',answers:['Vincent van Gogh','Leonardo da Vinci','Pablo Picasso','Rembrandt'],correct:0},
+            {question:'W którym kraju powstała "Mona Lisa"?',answers:['W Polsce','We Francji','We Włoszech','W Hiszpanii'],correct:2},
+            {question:'Kto był sławnym polskim malarzem?',answers:['Jan Matejko','Leonardo da Vinci','Pablo Picasso','Vincent van Gogh'],correct:0},
+            {question:'Co to jest portret?',answers:['Obraz przedstawiający przyrodę','Obraz przedstawiający osobę','Obraz abstrakcyjny','Obraz przedstawiający budynki'],correct:1},
+            {question:'Co to jest martwa natura?',answers:['Obraz zmarłych','Obraz przedmiotów nieożywionych','Obraz przyrody','Obraz ludzi'],correct:1},
+            {question:'Który artysta był rzeźbiarzem?',answers:['Michał Anioł','Vincent van Gogh','Claude Monet','Pablo Picasso (malarz)'],correct:0},
+            {question:'Co to jest pejzaż?',answers:['Obraz przedstawiający ludzi','Obraz przedstawiający krajobraz','Obraz przedstawiający przedmioty','Obraz abstrakcyjny'],correct:1},
+            {question:'Kto namalował obraz "Bitwa pod Grunwaldem"?',answers:['Piotr Michałowski','Jan Matejko','Józef Chełmoński','Jacek Malczewski'],correct:1},
+            {question:'Co to jest impresjonizm?',answers:['Styl malarstwa utrwalający wrażenia','Styl rzeźbiarstwa','Styl architektury','Styl muzyczny'],correct:0}
+        ],
+        4: [
+            {question:'Dlaczego sztuka jest ważna?',answers:['Pozwala wyrażać emocje','Rozwija wyobraźnię','Uspokaja i relaksuje','Wszystkie odpowiedzi są prawidłowe'],correct:3},
+            {question:'Co może być inspiracją do tworzenia?',answers:['Natura','Emocje','Muzyka','Wszystkie odpowiedzi są prawidłowe'],correct:3},
+            {question:'Co to jest wyobraźnia?',answers:['Umiejętność czytania','Umiejętność tworzenia obrazów w umyśle','Umiejętność liczenia','Umiejętność pisania'],correct:1},
+            {question:'Czy w sztuce można popełnić błąd?',answers:['Tak, zawsze','Nie, każda forma wyrazu jest wartościowa','Tylko gdy nie umiesz rysować','Tylko w szkole'],correct:1},
+            {question:'Co to jest kreatywność?',answers:['Umiejętność tworzenia czegoś nowego','Umiejętność kopiowania','Umiejętność czytania','Umiejętność liczenia'],correct:0},
+            {question:'Dlaczego warto eksperymentować w sztuce?',answers:['Żeby odkrywać nowe techniki','Żeby rozwijać własny styl','Żeby się bawić','Wszystkie odpowiedzi są prawidłowe'],correct:3},
+            {question:'Co może być dziełem sztuki?',answers:['Obraz','Rzeźba','Instalacja','Wszystkie odpowiedzi są prawidłowe'],correct:3},
+            {question:'Czy sztuka musi być realistyczna?',answers:['Tak, zawsze','Nie, może być abstrakcyjna','Tylko w muzeum','Tylko w szkole'],correct:1},
+            {question:'Co to jest abstrakcja?',answers:['Sztuka przedstawiająca rzeczywistość dokładnie','Sztuka nieodwzorowująca rzeczywistości wprost','Sztuka kopiująca','Sztuka fotograficzna'],correct:1},
+            {question:'Dlaczego każdy może tworzyć sztukę?',answers:['Bo każdy ma wyobraźnię','Bo każdy może się wyrażać','Bo nie ma jednej dobrej formy','Wszystkie odpowiedzi są prawidłowe'],correct:3}
+        ]
+    }
+};
+
+let currentSubject = null;
+let currentChapter = null;
+let currentQuestions = [];
+let currentQuestionIndex = 0;
+let userAnswers = [];
+let score = 0;
+let stats = {
+    totalPoints: parseInt(localStorage.getItem('totalPoints')) || 0,
+    level: parseInt(localStorage.getItem('level')) || 1,
+    streak: parseInt(localStorage.getItem('streak')) || 0
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+    updateStats();
+    renderSubjects();
+});
+
+function updateStats() {
+    document.getElementById('totalPoints').textContent = stats.totalPoints;
+    document.getElementById('userLevel').textContent = stats.level;
+    document.getElementById('streak').textContent = stats.streak;
+}
+
+function saveStats() {
+    localStorage.setItem('totalPoints', stats.totalPoints);
+    localStorage.setItem('level', stats.level);
+    localStorage.setItem('streak', stats.streak);
+}
+
+function renderSubjects() {
+    const grid = document.getElementById('subjectGrid');
+    grid.innerHTML = '';
+    Object.keys(subjects).forEach(key => {
+        const subject = subjects[key];
+        const card = document.createElement('div');
+        card.className = `subject-card ${key}`;
+        card.innerHTML = `<div class="subject-icon">${subject.icon}</div><h3>${subject.name}</h3><p>Kliknij, aby rozpocząć test</p>`;
+        card.onclick = () => selectSubject(key);
+        grid.appendChild(card);
+    });
+}
+
+function selectSubject(subjectKey) {
+    currentSubject = subjectKey;
+    const subject = subjects[subjectKey];
+    document.getElementById('subjectSelection').classList.add('hidden');
+    document.getElementById('chapterSelection').classList.remove('hidden');
+    document.querySelector('.back-btn').classList.remove('hidden');
+    document.getElementById('chapterTitle').textContent = subject.name;
+    const chapterList = document.getElementById('chapterList');
+    chapterList.innerHTML = '';
+    subject.chapters.forEach(chapter => {
+        const btn = document.createElement('button');
+        btn.className = 'chapter-btn';
+        btn.style.setProperty('--btn-color', subject.color);
+        btn.innerHTML = `<div><div style="font-size:1.2rem;margin-bottom:5px;">${chapter.name}</div><div style="font-size:0.9rem;opacity:0.8;">${chapter.description}</div></div><div style="font-size:1.5rem;">→</div>`;
+        btn.onclick = () => startQuiz(chapter.id);
+        chapterList.appendChild(btn);
+    });
+}
+
+function startQuiz(chapterId) {
+    currentChapter = chapterId;
+    currentQuestions = [...questions[currentSubject][chapterId]];
+    currentQuestionIndex = 0;
+    userAnswers = [];
+    score = 0;
+    document.getElementById('chapterSelection').classList.add('hidden');
+    document.getElementById('quizScreen').classList.remove('hidden');
+    renderQuestion();
+}
+
+function renderQuestion() {
+    const question = currentQuestions[currentQuestionIndex];
+    const container = document.getElementById('quizContainer');
+    updateProgress();
+    container.innerHTML = `<div class="question-card"><span class="question-number">Pytanie ${currentQuestionIndex + 1}/10</span><h3 class="question-text">${question.question}</h3><div class="answers-grid">${question.answers.map((answer, index) => `<button class="answer-btn" onclick="selectAnswer(${index})">${answer}</button>`).join('')}</div></div>`;
+    updateNavButtons();
+}
+
+function selectAnswer(answerIndex) {
+    const buttons = document.querySelectorAll('.answer-btn');
+    buttons.forEach(btn => btn.classList.remove('selected'));
+    buttons[answerIndex].classList.add('selected');
+    userAnswers[currentQuestionIndex] = answerIndex;
+}
+
+function updateProgress() {
+    const progress = ((currentQuestionIndex + 1) / 10) * 100;
+    document.getElementById('progressBar').style.width = progress + '%';
+    document.getElementById('progressText').textContent = `${currentQuestionIndex + 1}/10`;
+}
+
+function updateNavButtons() {
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    if (currentQuestionIndex === 0) {
+        prevBtn.classList.add('hidden');
+    } else {
+        prevBtn.classList.remove('hidden');
+    }
+    if (currentQuestionIndex === 9) {
+        nextBtn.textContent = 'Zakończ test';
+    } else {
+        nextBtn.textContent = 'Następne →';
+    }
+}
+
+function nextQuestion() {
+    if (userAnswers[currentQuestionIndex] === undefined) {
+        alert('Proszę wybrać odpowiedź!');
+        return;
+    }
+    if (currentQuestionIndex < 9) {
+        currentQuestionIndex++;
+        renderQuestion();
+    } else {
+        finishQuiz();
+    }
+}
+
+function previousQuestion() {
+    if (currentQuestionIndex > 0) {
+        currentQuestionIndex--;
+        renderQuestion();
+    }
+}
+
+function finishQuiz() {
+    score = 0;
+    currentQuestions.forEach((q, index) => {
+        if (userAnswers[index] === q.correct) {
+            score++;
+        }
+    });
+    const points = score * 10;
+    stats.totalPoints += points;
+    if (score >= 7) {
+        stats.streak++;
+    } else {
+        stats.streak = 0;
+    }
+    stats.level = Math.floor(stats.totalPoints / 100) + 1;
+    saveStats();
+    updateStats();
+    showResults();
+}
+
+function showResults() {
+    document.getElementById('quizScreen').classList.add('hidden');
+    const percentage = (score / 10) * 100;
+    let emoji = '🎉';
+    let title = 'Świetna robota!';
+    let message = 'Doskonale ci poszło!';
+    let achievements = [];
+    if (percentage === 100) {
+        emoji = '🏆';
+        title = 'Perfekcyjny wynik!';
+        message = 'Wszystkie odpowiedzi poprawne! Jesteś mistrzem!';
+        achievements.push('⭐ Perfekcja!');
+    } else if (percentage >= 80) {
+        emoji = '🎉';
+        title = 'Świetnie!';
+        message = 'Bardzo dobry wynik! Tak trzymaj!';
+        achievements.push('🌟 Ekspert!');
+    } else if (percentage >= 60) {
+        emoji = '😊';
+        title = 'Dobra robota!';
+        message = 'Nieźle ci poszło! Możesz być dumny!';
+        achievements.push('👍 Dobra praca!');
+    } else {
+        emoji = '💪';
+        title = 'Nie poddawaj się!';
+        message = 'Ćwicz dalej, a będziesz jeszcze lepszy!';
+        achievements.push('📚 Ćwicz dalej!');
+    }
+    if (stats.streak >= 3) {
+        achievements.push(`🔥 Seria ${stats.streak}!`);
+    }
+    const points = score * 10;
+    if (points >= 80) {
+        achievements.push('💎 Bonus za wynik!');
+    }
+    const resultsContainer = document.getElementById('resultsScreen');
+    resultsContainer.classList.remove('hidden');
+    resultsContainer.innerHTML = `<div class="results-emoji">${emoji}</div><h2 class="results-title">${title}</h2><div class="results-score">${score}/10</div><p class="results-message">${message}</p><p style="font-size:1.2rem;color:var(--text-dark);margin:15px 0;">Zdobyte punkty: <strong style="color:var(--orange);">+${points}</strong></p>${achievements.length > 0 ? `<div class="achievements">${achievements.map(ach => `<div class="achievement">${ach}</div>`).join('')}</div>` : ''}<div class="nav-buttons" style="margin-top:40px;"><button class="btn btn-secondary" onclick="reviewAnswers()">📋 Sprawdź odpowiedzi</button><button class="btn btn-primary" onclick="goToSubjects()">🏠 Wybierz nowy test</button></div>`;
+}
+
+function reviewAnswers() {
+    const resultsContainer = document.getElementById('resultsScreen');
+    let reviewHTML = '<h2 style="font-family:Fredoka;text-align:center;margin-bottom:30px;">📋 Twoje odpowiedzi</h2>';
+    currentQuestions.forEach((q, index) => {
+        const userAnswer = userAnswers[index];
+        const isCorrect = userAnswer === q.correct;
+        reviewHTML += `<div class="question-card" style="margin-bottom:20px;"><span class="question-number">Pytanie ${index + 1}</span><h3 class="question-text">${q.question}</h3><div class="answers-grid">${q.answers.map((answer, aIndex) => {
+            let className = 'answer-btn';
+            if (aIndex === q.correct) {
+                className += ' correct';
+            } else if (aIndex === userAnswer && !isCorrect) {
+                className += ' incorrect';
+            }
+            return `<div class="${className}">${answer}</div>`;
+        }).join('')}</div></div>`;
+    });
+    reviewHTML += `<div class="nav-buttons" style="margin-top:30px;"><button class="btn btn-primary" onclick="goToSubjects()">🏠 Wybierz nowy test</button></div>`;
+    resultsContainer.innerHTML = reviewHTML;
+}
+
+function goToSubjects() {
+    document.getElementById('resultsScreen').classList.add('hidden');
+    document.getElementById('quizScreen').classList.add('hidden');
+    document.getElementById('chapterSelection').classList.add('hidden');
+    document.getElementById('subjectSelection').classList.remove('hidden');
+    document.querySelector('.back-btn').classList.add('hidden');
+    currentSubject = null;
+    currentChapter = null;
+    currentQuestions = [];
+    currentQuestionIndex = 0;
+    userAnswers = [];
+    score = 0;
+}
+
+function goBack() {
+    if (!document.getElementById('quizScreen').classList.contains('hidden')) {
+        if (confirm('Czy na pewno chcesz przerwać test? Postępy nie zostaną zapisane.')) {
+            document.getElementById('quizScreen').classList.add('hidden');
+            document.getElementById('chapterSelection').classList.remove('hidden');
+        }
+    } else if (!document.getElementById('chapterSelection').classList.contains('hidden')) {
+        document.getElementById('chapterSelection').classList.add('hidden');
+        document.getElementById('subjectSelection').classList.remove('hidden');
+        document.querySelector('.back-btn').classList.add('hidden');
+    } else if (!document.getElementById('resultsScreen').classList.contains('hidden')) {
+        goToSubjects();
+    }
+}
+</script>
+</body>
+</html>
